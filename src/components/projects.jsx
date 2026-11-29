@@ -125,10 +125,6 @@ export default function Projects() {
                                                 ))}
                                             </div>
                                         </div>
-
-                                        <a href="#" className="mt-8 inline-flex w-fit text-sm font-medium text-teal transition duration-300 hover:text-white">
-                                            Explore Project
-                                        </a>
                                     </div>
                                 </div>
                             );
