@@ -145,6 +145,48 @@ export default function Projects() {
                         {project.status}
                       </span>
                     </div>
+
+                    {offset === 0 && (
+                      <>
+                        <button
+                          onClick={handlePrevious}
+                          aria-label="Previous project"
+                          className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#25263D]/80 text-white shadow-lg backdrop-blur-md transition hover:bg-[#25263D] md:h-12 md:w-12"
+                        >
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M15 18l-6-6 6-6" />
+                          </svg>
+                        </button>
+
+                        <button
+                          onClick={handleNext}
+                          aria-label="Next project"
+                          className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#25263D]/80 text-white shadow-lg backdrop-blur-md transition hover:bg-[#25263D] md:h-12 md:w-12"
+                        >
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M9 18l6-6-6-6" />
+                          </svg>
+                        </button>
+                      </>
+                    )}
                   </div>
 
                   <div className="p-7 md:p-9">
