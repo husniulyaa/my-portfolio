@@ -119,11 +119,11 @@ export default function Projects() {
               return (
                 <div
                   key={project.title}
-                  className="absolute left-1/2 top-0 w-[85%] max-w-[500px] overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl transition-all duration-700 ease-in-out sm:w-[75%]"
+                  className="absolute left-1/2 top-0 w-[85%] max-w-[500px] overflow-hidden rounded-3xl border border-white/20 bg-[#34354F] shadow-2xl transition-all duration-700 ease-in-out sm:w-[75%]"
                   style={{
-                    transform: `translateX(calc(-50% + ${offset * 58}%)) scale(${offset === 0 ? 1 : 0.84})`,
+                    transform: `translateX(calc(-50% + ${offset * 58}%)) scale(${offset === 0 ? 1 : 0.82})`,
                     zIndex: projects.length - Math.abs(offset),
-                    opacity: offset === 0 ? 1 : 0.5,
+                    opacity: offset === 0 ? 1 : 0.18,
                   }}
                 >
                   <div className="group relative w-full overflow-hidden">
