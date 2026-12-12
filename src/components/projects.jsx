@@ -3,18 +3,9 @@ import { useEffect, useRef, useState } from "react";
 
 const projects = [
   {
-    title: "Smart Parking Detection System",
-    category: "Computer Vision",
-    status: "Prototype",
-    image: "/images/smart-parking-detection.jpg",
-    description:
-      "A computer vision prototype that detects motorcycles from parking area images and estimates available parking spaces using object detection.",
-    technologies: ["Python", "YOLO11", "OpenCV", "Roboflow", "Gradio"],
-  },
-  {
     title: "TandaIU",
     category: "Mobile App Development",
-    status: "In Progress",
+    status: "Finished",
     image: "/images/TandaIU.jpg",
     description:
       "A mobile application for managing practicum attendance, schedules, and sessions for students and teaching assistants.",
@@ -88,6 +79,15 @@ const projects = [
     technologies: ["Figma", "UI/UX Design", "Web Development", "Prototyping"],
     url: "https://www.figma.com/proto/LnGNzkRJyaA7QCj3cocTnC/Eufoni?node-id=21-471&t=VGEduj1Qav1dMJld-1",
     linkLabel: "View Prototype",
+  },
+  {
+    title: "Smart Parking Detection System",
+    category: "Computer Vision",
+    status: "Prototype",
+    image: "/images/smart-parking-detection.jpg",
+    description:
+      "A computer vision prototype that detects motorcycles from parking area images and estimates available parking spaces using object detection.",
+    technologies: ["Python", "YOLO11", "OpenCV", "Roboflow", "Gradio"],
   },
   {
     title: "Tervia",
