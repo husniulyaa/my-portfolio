@@ -8,7 +8,7 @@ const projects = [
     status: "Prototype",
     image: "/images/smart-parking-detection.jpg",
     description:
-      "A computer vision prototype that detects motorcycles from parking-area images and estimates available parking spaces using object detection.",
+      "A computer vision prototype that detects motorcycles from parking area images and estimates available parking spaces using object detection.",
     technologies: ["Python", "YOLO11", "OpenCV", "Roboflow", "Gradio"],
   },
   {
@@ -17,8 +17,10 @@ const projects = [
     status: "In Progress",
     image: "/images/TandaIU.jpg",
     description:
-      "A mobile-based practicum attendance management application designed to help students and teaching assistants manage practicum schedules, sessions, and attendance.",
+      "A mobile application for managing practicum attendance, schedules, and sessions for students and teaching assistants.",
     technologies: ["React Native", "Expo", "EAS", "Firebase", "JavaScript"],
+    url: "https://github.com/Sza288/TandaIU.git",
+    linkLabel: "View Repository",
   },
   {
     title: "DiServe",
@@ -26,8 +28,10 @@ const projects = [
     status: "Finished",
     image: "/images/DiServe.jpg",
     description:
-      "A web-based facility management system developed to support the management of campus facilities and related services.",
+      "A web application for managing campus facilities and related services.",
     technologies: ["Laravel", "PHP", "Supabase", "PostgreSQL"],
+    url: "https://github.com/husniulyaa/DiServe-facility-management-system.git",
+    linkLabel: "View Repository",
   },
   {
     title: "JARA",
@@ -37,6 +41,8 @@ const projects = [
     description:
       "A task management and collaboration platform developed as an academic project.",
     technologies: ["Laravel", "PHP", "MySQL"],
+    url: "https://github.com/BirelaMP/PPK-Kelompok-4-C2-JARA.git",
+    linkLabel: "View Repository",
   },
 
   {
@@ -47,6 +53,8 @@ const projects = [
     description:
       "A menstrual emergency support app concept designed to help users find nearby access to menstrual pads and emergency assistance.",
     technologies: ["Figma", "UI/UX Design", "Prototyping"],
+    url: "https://www.figma.com/proto/vRhYShMJebdr0tauobpuHQ/Floara?node-id=0-1&t=GjHlHrvCUWu82NRN-1",
+    linkLabel: "View Prototype",
   },
   {
     title: "DipsHub",
@@ -54,8 +62,10 @@ const projects = [
     status: "Design Prototype",
     image: "/images/DipsHub.jpg",
     description:
-      "A UI/UX design project focused on creating an intuitive and user-centered digital experience.",
+      "A UI/UX design project focused on creating an intuitive digital experience centered on users.",
     technologies: ["Figma", "UI/UX Design", "Prototyping"],
+    url: "https://www.figma.com/proto/2cCj8jiBbr6zc3r94Qkckh/DESAIN-DIPSHub-FINAL?t=GjHlHrvCUWu82NRN-1",
+    linkLabel: "View Prototype",
   },
   {
     title: "TerasKarsa",
@@ -65,6 +75,8 @@ const projects = [
     description:
       "A UI/UX design project focused on translating an idea into a thoughtful digital experience.",
     technologies: ["Figma", "UI/UX Design", "Prototyping"],
+    url: "https://www.figma.com/proto/8xY8fry7fg9tRhwWA3nzed/Untitled?node-id=551-1607&p=f&t=7KH5qmKwzQMHu43s-1&scaling=min-zoom&content-scaling=fixed&page-id=551%3A93&starting-point-node-id=551%3A1822&show-proto-sidebar=1",
+    linkLabel: "View Prototype",
   },
   {
     title: "Eufoni",
@@ -72,8 +84,10 @@ const projects = [
     status: "In Progress",
     image: "/images/eufoni.jpg",
     description:
-      "A self-discovery experience that helps users explore their personality and current mood through music-vibe matching.",
+      "An experience for self discovery that helps users explore their personality and current mood through music and vibe matching.",
     technologies: ["Figma", "UI/UX Design", "Web Development", "Prototyping"],
+    url: "https://www.figma.com/proto/LnGNzkRJyaA7QCj3cocTnC/Eufoni?node-id=21-471&t=VGEduj1Qav1dMJld-1",
+    linkLabel: "View Prototype",
   },
   {
     title: "Tervia",
@@ -81,8 +95,10 @@ const projects = [
     status: "Prototype",
     image: "/images/Tervia.jpg",
     description:
-      "A web-based exam supervision prototype that helps invigilators monitor examination rooms, review attention indicators, and record follow-up actions through an organized monitoring interface.",
+      "A web application prototype for exam supervision that helps invigilators monitor examination rooms, review attention indicators, and record actions for follow up through an organized monitoring interface.",
     technologies: ["HTML", "CSS", "JavaScript", "Face Detection API", "localStorage"],
+    url: "https://github.com/dianberlianhutasoit/Tervia/tree/redesign/tervia-brand-experience",
+    linkLabel: "View Repository",
   },
 ];
 
@@ -133,7 +149,7 @@ export default function Projects() {
 
         <p className={`project-scroll-reveal mt-6 max-w-2xl text-base leading-8 text-cream/70 ${hasEntered ? "is-visible" : ""}`}>
           A collection of projects where I explore ideas, experiment with
-          technologies, and build solutions to real-world problems.
+          technologies, and build solutions to problems in the real world.
         </p>
 
         <div className="relative mt-6">
@@ -199,6 +215,18 @@ export default function Projects() {
                         ))}
                       </div>
                     </div>
+
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(event) => event.stopPropagation()}
+                        className="mt-4 inline-block text-xs font-medium text-cream/75 underline decoration-white/30 underline-offset-4 transition-colors hover:text-terracotta hover:decoration-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
+                      >
+                        {project.linkLabel}
+                      </a>
+                    )}
                   </div>
                 </div>
               );

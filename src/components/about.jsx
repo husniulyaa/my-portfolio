@@ -24,7 +24,7 @@ export default function About() {
                         </p>
 
                         <p className="mt-5 text-base leading-8 text-muted-steel-blue">
-                            I enjoy exploring new technologies, experimenting with ideas, and building digital solutions that combine functionality with thoughtful design to solve real-world problems.
+                            I enjoy exploring new technologies, experimenting with ideas, and building digital solutions that combine functionality with thoughtful design to solve problems in the real world.
                         </p>
                     </div>
                 </div>
