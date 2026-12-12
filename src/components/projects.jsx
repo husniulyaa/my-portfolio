@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 const projects = [
   {
@@ -104,26 +104,6 @@ const projects = [
 
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(0);
-  const [hasEntered, setHasEntered] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 },
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
 
   function handlePrevious() {
     setActiveProject((current) => (current - 1 + projects.length) % projects.length);
@@ -135,7 +115,6 @@ export default function Projects() {
 
   return (
     <section
-      ref={sectionRef}
       id="projects"
       className="project-section relative overflow-hidden bg-cabin px-8 pb-32 pt-14 md:pt-16"
     >
@@ -143,11 +122,19 @@ export default function Projects() {
       <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-coral/10 blur-[120px]"></div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
-        <h2 className={`project-scroll-reveal text-4xl font-semibold text-cream md:text-5xl ${hasEntered ? "is-visible" : ""}`}>
+        <h2
+          data-reveal
+          data-reveal-order="0"
+          className="text-4xl font-semibold text-cream md:text-5xl"
+        >
           Things I&apos;ve Built
         </h2>
 
-        <p className={`project-scroll-reveal mt-6 max-w-2xl text-base leading-8 text-cream/70 ${hasEntered ? "is-visible" : ""}`}>
+        <p
+          data-reveal
+          data-reveal-order="1"
+          className="mt-6 max-w-2xl text-base leading-8 text-cream/70"
+        >
           A collection of projects where I explore ideas, experiment with
           technologies, and build solutions to problems in the real world.
         </p>
@@ -180,13 +167,13 @@ export default function Projects() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"></div>
 
-                    <div className="absolute bottom-5 left-5">
+                    <div data-reveal data-reveal-order="1" className="absolute bottom-5 left-5">
                       <span className="rounded-full border border-white/30 bg-white/15 px-4 py-2 text-xs text-white shadow-lg backdrop-blur-md">
                         {project.category}
                       </span>
                     </div>
 
-                    <div className="absolute right-5 top-5">
+                    <div data-reveal data-reveal-order="1" className="absolute right-5 top-5">
                       <span className="rounded-full border border-white/20 bg-ink/40 px-3 py-1.5 text-xs text-cream backdrop-blur-md">
                         {project.status}
                       </span>
@@ -195,20 +182,22 @@ export default function Projects() {
                   </div>
 
                   <div className="p-7 md:p-9">
-                    <h3 className="mt-3 text-2xl font-semibold text-cream md:text-3xl">
+                    <h3 data-reveal data-reveal-order="1" className="mt-3 text-2xl font-semibold text-cream md:text-3xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-5 text-sm leading-7 text-cream/65">
+                    <p data-reveal data-reveal-order="2" className="mt-5 text-sm leading-7 text-cream/65">
                       {project.description}
                     </p>
 
                     <div className="mt-7">
                       <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
+                        {project.technologies.map((tech, techIndex) => (
                           <span
                             key={tech}
-                            className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-cream/80"
+                            data-reveal
+                            data-reveal-order={Math.min(techIndex + 3, 6)}
+                            className="project-tech-tag rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-cream/80"
                           >
                             {tech}
                           </span>
@@ -218,6 +207,8 @@ export default function Projects() {
 
                     {project.url && (
                       <a
+                        data-reveal
+                        data-reveal-order="7"
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -264,11 +255,11 @@ export default function Projects() {
             </button>
 
             <div className="min-w-36 text-center">
-              <p className="text-xs font-medium text-cream">
+              <p data-reveal data-reveal-order="0" className="text-xs font-medium text-cream">
                 {projects[activeProject].title}
               </p>
 
-              <p className="mt-1 text-[10px] uppercase tracking-widest text-cream/40">
+              <p data-reveal data-reveal-order="1" className="mt-1 text-[10px] uppercase tracking-widest text-cream/40">
                 {activeProject + 1} / {projects.length}
               </p>
             </div>
@@ -299,6 +290,8 @@ export default function Projects() {
                 key={project.title}
                 onClick={() => setActiveProject(index)}
                 aria-label={`Show ${project.title}`}
+                data-reveal
+                data-reveal-order={Math.min(index + 1, 6)}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   activeProject === index
                     ? "w-7 bg-teal"

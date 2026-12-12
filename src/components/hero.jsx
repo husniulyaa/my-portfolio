@@ -70,20 +70,30 @@ export default function Hero() {
       <div className="hero-transition-overlay pointer-events-none absolute inset-0 z-[1]"></div>
 
       <div className="hero-window-copy">
-        <div className="hero-content-enter">
-          <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-moonlight drop-shadow-lg sm:text-4xl md:text-5xl lg:text-6xl">
+        <div>
+          <h1
+            data-reveal
+            data-reveal-order="0"
+            className="text-3xl font-semibold leading-[1.1] tracking-tight text-moonlight drop-shadow-lg sm:text-4xl md:text-5xl lg:text-6xl"
+          >
             Design with clarity,<br />
             <span className="text-terracotta drop-shadow-md">
               Build with soul
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-moonlight/90 drop-shadow-md sm:text-base sm:leading-8 md:text-lg">
+          <p
+            data-reveal
+            data-reveal-order="1"
+            className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-moonlight/90 drop-shadow-md sm:text-base sm:leading-8 md:text-lg"
+          >
             Combining creativity and technology through UI/UX design and software development. Exploring ideas and turning them into functional, user centered solutions.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
+              data-reveal
+              data-reveal-order="2"
               href="#projects"
               className="rounded-full bg-terracotta px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-terracotta/25 transition duration-300 hover:-translate-y-0.5 hover:bg-terracotta-hover active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
