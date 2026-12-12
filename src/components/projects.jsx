@@ -96,7 +96,7 @@ const projects = [
     image: "/images/Tervia.jpg",
     description:
       "Tervia is an AI-assisted exam monitoring platform designed to centralize individual participant camera feeds into a single supervisor dashboard. It incorporates computer vision-based movement detection and audio anomaly analysis to flag potentially suspicious activities and generate alerts for further review by exam supervisors.",
-    technologies: ["HTML", "CSS", "JavaScript", "Face Detection API", "localStorage"],
+    technologies: ["HTML", "CSS", "JavaScript", "Face Detection API"],
     url: "https://github.com/dianberlianhutasoit/Tervia/tree/redesign/tervia-brand-experience",
     linkLabel: "View Repository",
   },
