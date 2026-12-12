@@ -53,7 +53,7 @@ const projects = [
     status: "Design Prototype",
     image: "/images/DipsHub.jpg",
     description:
-      "A UI/UX design project focused on creating an intuitive digital experience centered on users.",
+      "A knowledge management platform for DIPYO and DIMTRIK UNDIP, designed to provide vehicle location information and driver-reported road condition updates, such as vehicle breakdowns and flooding, to support route adjustments and operational coordination.",
     technologies: ["Figma", "UI/UX Design", "Prototyping"],
     url: "https://www.figma.com/proto/2cCj8jiBbr6zc3r94Qkckh/DESAIN-DIPSHub-FINAL?t=GjHlHrvCUWu82NRN-1",
     linkLabel: "View Prototype",
@@ -64,7 +64,7 @@ const projects = [
     status: "Design Prototype",
     image: "/images/TerasKarsa.jpg",
     description:
-      "A UI/UX design project focused on translating an idea into a thoughtful digital experience.",
+      "A platform concept connecting learners seeking free tutoring with volunteer teachers willing to share their knowledge and provide accessible learning opportunities.",
     technologies: ["Figma", "UI/UX Design", "Prototyping"],
     url: "https://www.figma.com/proto/8xY8fry7fg9tRhwWA3nzed/Untitled?node-id=551-1607&p=f&t=7KH5qmKwzQMHu43s-1&scaling=min-zoom&content-scaling=fixed&page-id=551%3A93&starting-point-node-id=551%3A1822&show-proto-sidebar=1",
     linkLabel: "View Prototype",
@@ -95,7 +95,7 @@ const projects = [
     status: "Prototype",
     image: "/images/Tervia.jpg",
     description:
-      "A web application prototype for exam supervision that helps invigilators monitor examination rooms, review attention indicators, and record actions for follow up through an organized monitoring interface.",
+      "Tervia is an AI-assisted exam monitoring platform designed to centralize individual participant camera feeds into a single supervisor dashboard. It incorporates computer vision-based movement detection and audio anomaly analysis to flag potentially suspicious activities and generate alerts for further review by exam supervisors.",
     technologies: ["HTML", "CSS", "JavaScript", "Face Detection API", "localStorage"],
     url: "https://github.com/dianberlianhutasoit/Tervia/tree/redesign/tervia-brand-experience",
     linkLabel: "View Repository",
