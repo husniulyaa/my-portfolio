@@ -12,7 +12,7 @@ export default function Contact() {
                     <span className="block text-coral">and Create Something Meaningful</span>
                 </h2>
 
-                <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-ink/65 md:text-lg">
+                <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-muted-steel-blue md:text-lg">
                     Whether it&apos;s an opportunity, a collaboration, or just a conversation,
                     my inbox is always open.
                 </p>
@@ -24,7 +24,7 @@ export default function Contact() {
                     Say Hello
                 </a>
 
-                <div className="mt-14 flex justify-center gap-8 text-sm font-medium text-ink/65">
+                <div className="mt-14 flex justify-center gap-8 text-sm font-medium text-muted-steel-blue">
                     <a href="https://github.com/husniulyaa" target="_blank" rel="noopener noreferrer" className="transition hover:text-teal">
                         GitHub
                     </a>

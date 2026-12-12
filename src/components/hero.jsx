@@ -1,53 +1,99 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 export default function Hero() {
+  const sectionRef = useRef(null);
+  const videoRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const shouldPlay = isVisible && !prefersReducedMotion;
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    const updateMotionPreference = () => {
+      setPrefersReducedMotion(motionPreference.matches);
+    };
+    const section = sectionRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "100px" },
+    );
+
+    updateMotionPreference();
+    motionPreference.addEventListener("change", updateMotionPreference);
+    if (section) observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      motionPreference.removeEventListener("change", updateMotionPreference);
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (!shouldPlay) {
+      video.pause();
+      return;
+    }
+
+    video.play().catch((error) => {
+      if (error.name !== "AbortError") {
+        console.error("Unable to play the hero background video.", error);
+      }
+    });
+  }, [shouldPlay]);
+
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-b from-midnight via-[#343958] to-[#687BBA] px-6 pt-13"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cabin px-6 pt-13"
     >
-      <div className="absolute inset-0 bg-[url('/images/thumb-ocean.jpg')] bg-cover bg-center"></div>
-      <div className="absolute inset-0 bg-midnight/25 backdrop-blur-[2px]"></div>
-      <div className="absolute -right-32 top-20 h-96 w-96 rounded-full bg-teal/15 blur-[120px]"></div>
-      <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-coral/15 blur-[120px]"></div>
-      <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow/30 blur-[120px]"></div>
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        autoPlay={shouldPlay}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster="/images/thumb-ocean.jpg"
+        aria-hidden="true"
+      >
+        <source src="/videos/hero-train-background.mp4" type="video/mp4" />
+      </video>
+      <div className="hero-transition-overlay pointer-events-none absolute inset-0 z-[1]"></div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-        <div className="max-w-3xl">
-          <h1 className="text-5xl font-semibold leading-[1.12] tracking-tight text-moonlight sm:text-6xl md:text-7xl">
-            Design with clarity,<br></br>
-            <span className="text-[#C8B9F0] drop-shadow-md">
+      <div className="hero-window-copy">
+        <div className="hero-content-enter">
+          <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-moonlight drop-shadow-lg sm:text-4xl md:text-5xl lg:text-6xl">
+            Design with clarity,<br />
+            <span className="text-terracotta drop-shadow-md">
               Build with soul
             </span>
           </h1>
 
-          <p className="mx-auto mt-8 max-w-xl text-base leading-8 text-moonlight/75 md:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-moonlight/90 drop-shadow-md sm:text-base sm:leading-8 md:text-lg">
             Exploring technology through thoughtful design, software
             development, and artificial intelligence. Turning ideas into
             meaningful digital experiences.
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a href="#projects" className="rounded-full bg-[#B7A9DB] px-7 py-3.5 text-sm font-semibold text-midnight shadow-lg shadow-aurora-lavender/20 transition duration-300 hover:bg-starlight-sand">
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a
+              href="#projects"
+              className="rounded-full bg-terracotta px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-terracotta/25 transition duration-300 hover:-translate-y-0.5 hover:bg-terracotta-hover active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
               Explore My Projects
             </a>
           </div>
         </div>
-
       </div>
-      <div
-        className="pointer-events-none absolute bottom-0 left-0 z-[1] h-[40vh] w-full"
-        style={{
-            background: `linear-gradient(to bottom,
-            rgba(241,239,244,0) 0%,
-            rgba(241,239,244,0.03) 12%,
-            rgba(241,239,244,0.10) 24%,
-            rgba(241,239,244,0.22) 36%,
-            rgba(241,239,244,0.40) 48%,
-            rgba(241,239,244,0.62) 62%,
-            rgba(241,239,244,0.82) 76%,
-            rgba(241,239,244,0.95) 90%,
-            #F1EFF4 100%)`,
-        }}
-        />
     </section>
   );
 }

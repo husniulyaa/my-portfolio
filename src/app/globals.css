@@ -2,18 +2,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F1EFF4;
-  --foreground: #24283D;
+  --background: #F7F9FB;
+  --foreground: #1E262C;
 
-  --moonlight: #F1EFF4;
-  --midnight: #24283D;
-  --twilight-blue: #687BBA;
-  --aurora-lavender: #9A8EB8;
-  --starlight-sand: #C6B6A0;
+  --moonlight: #F7F9FB;
+  --midnight: #1E262C;
+  --twilight-blue: #D8E7F5;
+  --aurora-lavender: #C86D44;
+  --starlight-sand: #6B8E4E;
+  --muted-steel-blue: #4A5D6E;
+  --cabin-forest-teal: #233332;
+  --terracotta-hover: #B05934;
+  --light-divider-gray: #E2E8F0;
 
   --cream: var(--moonlight);
   --ink: var(--midnight);
-  --teal: var(--twilight-blue);
+  --teal: var(--aurora-lavender);
   --coral: var(--aurora-lavender);
   --yellow: var(--starlight-sand);
 }
@@ -27,6 +31,11 @@
   --color-twilight-blue: var(--twilight-blue);
   --color-aurora-lavender: var(--aurora-lavender);
   --color-starlight-sand: var(--starlight-sand);
+  --color-muted-steel-blue: var(--muted-steel-blue);
+  --color-cabin: var(--cabin-forest-teal);
+  --color-terracotta: var(--aurora-lavender);
+  --color-terracotta-hover: var(--terracotta-hover);
+  --color-divider: var(--light-divider-gray);
 
   --color-cream: var(--cream);
   --color-ink: var(--ink);
@@ -36,5 +45,316 @@
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+.project-section {
+  background-color: rgba(35, 51, 50, 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  backdrop-filter: blur(20px) saturate(125%);
+  border-top: 1px solid rgba(247, 249, 251, 0.1);
+  border-top-left-radius: 3rem;
+  border-top-right-radius: 3rem;
+  box-shadow: inset 0 0 48px rgba(216, 231, 245, 0.05);
+}
+
+.project-section::before,
+.project-section::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+}
+
+.project-section::before {
+  top: 0;
+  height: 7rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(247, 249, 251, 0.92) 0%,
+    rgba(247, 249, 251, 0.56) 28%,
+    rgba(247, 249, 251, 0.18) 64%,
+    transparent 100%
+  );
+}
+
+.project-section::after {
+  bottom: 0;
+  height: 7rem;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(247, 249, 251, 0.05) 30%,
+    rgba(247, 249, 251, 0.18) 55%,
+    rgba(247, 249, 251, 0.55) 78%,
+    #F7F9FB 100%
+  );
+}
+
+.hero-window-copy {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  z-index: 10;
+  width: min(88%, 42rem);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.hero-transition-overlay {
+  background: linear-gradient(
+    to bottom,
+    transparent 70%,
+    rgba(247, 249, 251, 0.015) 76%,
+    rgba(247, 249, 251, 0.045) 81%,
+    rgba(247, 249, 251, 0.11) 86%,
+    rgba(247, 249, 251, 0.24) 90%,
+    rgba(247, 249, 251, 0.46) 94%,
+    rgba(247, 249, 251, 0.74) 97%,
+    #F7F9FB 100%
+  );
+}
+
+.navbar-enter {
+  animation: navbar-enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.navbar-enter:hover {
+  border-color: rgba(255, 255, 255, 0.72);
+  background-color: rgba(247, 249, 251, 0.9);
+  box-shadow: 0 14px 34px rgba(30, 38, 44, 0.12);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.35rem;
+  left: 0;
+  height: 1px;
+  background: var(--aurora-lavender);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--terracotta-hover);
+}
+
+.hero-window-copy a[href="#projects"] {
+  transition:
+    background-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 180ms ease;
+}
+
+.hero-window-copy a[href="#projects"]:hover {
+  background-color: var(--terracotta-hover);
+  box-shadow: 0 12px 28px rgba(30, 38, 44, 0.2);
+  transform: translateY(-2px);
+}
+
+.hero-window-copy a[href="#projects"]:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#contact a[href^="https://"] {
+  position: relative;
+}
+
+#contact a[href^="https://"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.3rem;
+  left: 0;
+  height: 1px;
+  background: var(--aurora-lavender);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+#contact a[href^="https://"]:hover::after,
+#contact a[href^="https://"]:focus-visible::after {
+  transform: scaleX(1);
+}
+
+#contact a[href^="https://"]:hover,
+#contact a[href^="https://"]:focus-visible {
+  color: var(--terracotta-hover);
+}
+
+#contact a[href^="mailto:"] {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 200ms ease,
+    box-shadow 250ms ease;
+}
+
+#contact a[href^="mailto:"]:hover {
+  background-color: var(--terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(30, 38, 44, 0.16);
+}
+
+#contact a[href^="mailto:"]:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.hero-content-enter {
+  animation: hero-content-enter 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.project-card:hover {
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.34);
+}
+
+#projects button:not(.project-navigation-zone) {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 180ms ease,
+    box-shadow 220ms ease;
+}
+
+#projects button:not(.project-navigation-zone):hover {
+  transform: translateY(-1px);
+}
+
+#projects button:not(.project-navigation-zone):active {
+  transform: scale(0.97);
+}
+
+.project-scroll-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@supports (animation-timeline: view()) {
+  #about > div > *,
+  #contact > div > * {
+    animation: section-content-reveal 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+.project-navigation-zone {
+  width: calc((100% - min(75%, 31.25rem)) / 2);
+  border: 0;
+  background: transparent;
+  touch-action: manipulation;
+}
+
+@media (max-width: 639px) {
+  .project-navigation-zone {
+    width: calc((100% - 85%) / 2);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-window-copy {
+    top: 49%;
+    left: 50%;
+    width: calc(100% - 3rem);
+    max-width: 34rem;
+  }
+
+  .project-section {
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+  }
+
+  .project-section::before {
+    height: 6rem;
+  }
+
+  .project-section::after {
+    height: 5.5rem;
+  }
+
+}
+
+@keyframes navbar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes section-content-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .project-scroll-reveal,
+  #about > div > *,
+  #contact > div > * {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
 }

@@ -19,11 +19,11 @@ export default function About() {
                     </div>
 
                     <div>
-                        <p className="text-base leading-8 text-ink/70">
+                        <p className="text-base leading-8 text-muted-steel-blue">
                             I&apos;m an Informatics undergraduate student at Universitas Diponegoro with a strong interest in software development and artificial intelligence, particularly computer vision and object detection. I&apos;m also interested in UI/UX design, which allows me to explore the creative side of building digital products.
                         </p>
 
-                        <p className="mt-5 text-base leading-8 text-ink/70">
+                        <p className="mt-5 text-base leading-8 text-muted-steel-blue">
                             I enjoy exploring new technologies, experimenting with ideas, and building digital solutions that combine functionality with thoughtful design to solve real-world problems.
                         </p>
                     </div>

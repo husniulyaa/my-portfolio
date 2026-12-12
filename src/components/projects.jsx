@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const projects = [
   {
@@ -75,38 +75,68 @@ const projects = [
       "A self-discovery experience that helps users explore their personality and current mood through music-vibe matching.",
     technologies: ["Figma", "UI/UX Design", "Web Development", "Prototyping"],
   },
+  {
+    title: "Tervia",
+    category: "Web Development",
+    status: "Prototype",
+    image: "/images/Tervia.jpg",
+    description:
+      "A web-based exam supervision prototype that helps invigilators monitor examination rooms, review attention indicators, and record follow-up actions through an organized monitoring interface.",
+    technologies: ["HTML", "CSS", "JavaScript", "Face Detection API", "localStorage"],
+  },
 ];
 
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(0);
+  const [hasEntered, setHasEntered] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   function handlePrevious() {
-    setActiveProject((activeProject - 1 + projects.length) % projects.length);
+    setActiveProject((current) => (current - 1 + projects.length) % projects.length);
   }
 
   function handleNext() {
-    setActiveProject((activeProject + 1) % projects.length);
+    setActiveProject((current) => (current + 1) % projects.length);
   }
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
-      className="relative overflow-hidden bg-ink px-8 pb-32 pt-45"
+      className="project-section relative overflow-hidden bg-cabin px-8 pb-32 pt-14 md:pt-16"
     >
       <div className="absolute -right-32 top-20 h-96 w-96 rounded-full bg-teal/20 blur-[120px]"></div>
       <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-coral/10 blur-[120px]"></div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
-        <h2 className="text-4xl font-semibold text-cream md:text-5xl">
+        <h2 className={`project-scroll-reveal text-4xl font-semibold text-cream md:text-5xl ${hasEntered ? "is-visible" : ""}`}>
           Things I&apos;ve Built
         </h2>
 
-        <p className="mt-6 max-w-2xl text-base leading-8 text-cream/70">
+        <p className={`project-scroll-reveal mt-6 max-w-2xl text-base leading-8 text-cream/70 ${hasEntered ? "is-visible" : ""}`}>
           A collection of projects where I explore ideas, experiment with
           technologies, and build solutions to real-world problems.
         </p>
 
-        <div className="relative mt-16">
+        <div className="relative mt-6">
           <div className="relative h-[750px] md:h-[800px]">
             {projects.map((project, index) => {
               let offset = index - activeProject;
@@ -119,7 +149,7 @@ export default function Projects() {
               return (
                 <div
                   key={project.title}
-                  className="absolute left-1/2 top-0 w-[85%] max-w-[500px] overflow-hidden rounded-3xl border border-white/20 bg-[#34354F] shadow-2xl transition-all duration-700 ease-in-out sm:w-[75%]"
+                  className="project-card absolute left-1/2 top-0 w-[85%] max-w-[500px] overflow-hidden rounded-3xl border border-white/20 bg-[#D8E7F5]/10 shadow-2xl backdrop-blur-xl transition-all duration-700 ease-in-out sm:w-[75%]"
                   style={{
                     transform: `translateX(calc(-50% + ${offset * 58}%)) scale(${offset === 0 ? 1 : 0.82})`,
                     zIndex: projects.length - Math.abs(offset),
@@ -146,47 +176,6 @@ export default function Projects() {
                       </span>
                     </div>
 
-                    {offset === 0 && (
-                      <>
-                        <button
-                          onClick={handlePrevious}
-                          aria-label="Previous project"
-                          className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#25263D]/80 text-white shadow-lg backdrop-blur-md transition hover:bg-[#25263D] md:h-12 md:w-12"
-                        >
-                          <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M15 18l-6-6 6-6" />
-                          </svg>
-                        </button>
-
-                        <button
-                          onClick={handleNext}
-                          aria-label="Next project"
-                          className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#25263D]/80 text-white shadow-lg backdrop-blur-md transition hover:bg-[#25263D] md:h-12 md:w-12"
-                        >
-                          <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M9 18l6-6-6-6" />
-                          </svg>
-                        </button>
-                      </>
-                    )}
                   </div>
 
                   <div className="p-7 md:p-9">
@@ -214,9 +203,19 @@ export default function Projects() {
                 </div>
               );
             })}
+            <button
+              onClick={handlePrevious}
+              aria-label="Previous project"
+              className="project-navigation-zone project-navigation-zone--previous absolute inset-y-0 left-0 z-20 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+            />
+            <button
+              onClick={handleNext}
+              aria-label="Next project"
+              className="project-navigation-zone project-navigation-zone--next absolute inset-y-0 right-0 z-20 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+            />
           </div>
 
-          <div className="mx-auto -mt-10 flex w-fit items-center gap-4 rounded-full border border-white/15 bg-white/10 px-4 py-3 shadow-lg backdrop-blur-xl">
+          <div className="mx-auto -mt-10 flex w-fit -translate-y-10 items-center gap-4 rounded-full border border-white/15 bg-white/10 px-4 py-3 shadow-lg backdrop-blur-xl">
             <button
               onClick={handlePrevious}
               aria-label="Previous project"
@@ -266,7 +265,7 @@ export default function Projects() {
             </button>
           </div>
 
-          <div className="mt-5 flex justify-center gap-2">
+          <div className="mt-5 flex -translate-y-10 justify-center gap-2">
             {projects.map((project, index) => (
               <button
                 key={project.title}
@@ -275,41 +274,13 @@ export default function Projects() {
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   activeProject === index
                     ? "w-7 bg-teal"
-                    : "w-1.5 bg-cream/30 hover:bg-cream/60"
+                      : "w-1.5 bg-cream/30 hover:bg-cream/60"
                 }`}
               />
             ))}
           </div>
         </div>
       </div>
-      <div
-        className="pointer-events-none absolute top-0 left-0 z-[5] h-[160px] w-full"
-        style={{
-          background: `linear-gradient(to bottom,
-                    #F1EFF4 0%,
-                    rgba(241,239,244,0.97) 12%,
-                    rgba(241,239,244,0.88) 25%,
-                    rgba(241,239,244,0.70) 40%,
-                    rgba(241,239,244,0.45) 55%,
-                    rgba(241,239,244,0.22) 70%,
-                    rgba(241,239,244,0.08) 85%,
-                    rgba(241,239,244,0) 100%)`,
-        }}
-      ></div>
-      <div
-        className="pointer-events-none absolute bottom-0 left-0 z-[1] h-[200px] w-full"
-        style={{
-          background: `linear-gradient(to bottom,
-                    rgba(241,239,244,0) 0%,
-                    rgba(241,239,244,0.03) 12%,
-                    rgba(241,239,244,0.10) 25%,
-                    rgba(241,239,244,0.25) 40%,
-                    rgba(241,239,244,0.48) 55%,
-                    rgba(241,239,244,0.72) 70%,
-                    rgba(241,239,244,0.90) 85%,
-                    #F1EFF4 100%)`,
-        }}
-      ></div>
     </section>
   );
 }
