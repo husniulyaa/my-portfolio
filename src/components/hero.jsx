@@ -79,9 +79,7 @@ export default function Hero() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-moonlight/90 drop-shadow-md sm:text-base sm:leading-8 md:text-lg">
-            Exploring technology through thoughtful design, software
-            development, and artificial intelligence. Turning ideas into
-            meaningful digital experiences.
+            Combining creativity and technology through UI/UX design and software development. Exploring ideas and turning them into functional, user centered solutions.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
